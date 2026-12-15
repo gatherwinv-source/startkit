@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: startkit
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --omit=dev --no-audit --no-fund
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: "22.13.0"
+      - key: FEATURE_NOTES
+        value: "1"

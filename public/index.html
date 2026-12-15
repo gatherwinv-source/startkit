@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StartKit — no talking, just knowing someone's here</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- connection status -->
+  <div id="conn" class="conn connecting">Connecting…</div>
+
+  <!-- ===== lobby view ===== -->
+  <main id="lobby" class="view">
+    <header class="hero">
+      <div class="hero-mark" aria-hidden="true">
+        <span class="dot dot-a"></span><span class="dot dot-b"></span><span class="dot dot-c"></span>
+      </div>
+      <h1>StartKit</h1>
+      <p class="hero-tagline">A gentle start for ADHD brains</p>
+      <p class="hero-sub">Press start. Enter a room. No talking.<br />You don't have to be productive. You just have to show up.</p>
+      <div class="hero-note">silent · no chat · see each other · leave anytime</div>
+    </header>
+
+    <section class="rooms" id="roomList">
+      <!-- room cards rendered by JS -->
+    </section>
+
+    <footer class="lobby-foot">
+      No streaks. No "you're behind." No one watching what you do.<br />If it falls apart, come back. Starting over never counts as breaking a streak.
+    </footer>
+  </main>
+
+  <!-- ===== room view ===== -->
+  <main id="room" class="view hidden">
+    <button id="backBtn" class="back-btn" type="button">← Leave room</button>
+
+    <header class="room-head">
+      <div class="room-title-row">
+        <span class="live-dot" aria-hidden="true"></span>
+        <h2 id="roomName">Quiet Corner</h2>
+      </div>
+      <p id="roomDesc" class="room-desc"></p>
+      <p class="room-recent" id="roomRecent"></p>
+    </header>
+
+    <!-- avatar wall: see that someone is here -->
+    <section class="presence-wrap">
+      <div id="presence" class="presence"></div>
+      <div class="presence-caption" id="presenceCaption"></div>
+    </section>
+
+    <!-- gentle forward-only timer -->
+    <section class="timer-wrap">
+      <div id="timer" class="timer">00:00</div>
+      <div class="timer-label">You've been here a little while</div>
+      <div class="timer-hint">No countdown, no pressure. It just shows you showed up.</div>
+    </section>
+
+    <!-- notes wall: what people left when they went -->
+    <section class="notes-wrap">
+      <div class="notes-head">
+        <span class="notes-title">When people leave, they sometimes leave a note</span>
+        <span class="notes-sub">not a chat — just proof someone was here</span>
+      </div>
+      <div id="noteList" class="note-list"></div>
+    </section>
+
+    <div class="room-actions">
+      <button id="resetTimer" class="ghost-btn" type="button">Restart timer</button>
+    </div>
+
+    <div class="silent-banner">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+        <path d="M12 2C6.5 2 2 6.1 2 11c0 2.4 1 4.6 2.7 6.3L4 22l4.6-2.3c1 .3 2.2.5 3.4.5 5.5 0 10-4.1 10-9s-4.5-9-10-9z" opacity=".9"/>
+      </svg>
+      <span>You can't talk or chat in this room. You just get to see that someone else is quietly here too.</span>
+    </div>
+  </main>
+
+  <!-- leave modal (optional note) -->
+  <div id="leaveModal" class="modal hidden">
+    <div class="modal-card">
+      <button id="closeModal" class="modal-x" type="button" aria-label="Close">×</button>
+      <h3>Before you go, leave a note?</h3>
+      <p>Like "finally sent that email" or "only did one small thing — still counts."<br />Anonymous. Whoever comes next will see that someone was here, and did a little something.</p>
+      <textarea id="noteInput" maxlength="100" placeholder="Today I… (leave blank to skip)"></textarea>
+      <div class="modal-count"><span id="noteCount">0</span> / 100</div>
+      <div class="modal-actions">
+        <button id="leaveOnly" class="ghost-btn" type="button">Leave without a note</button>
+        <button id="leaveWithNote" class="solid-btn" type="button">Leave this note</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "silent-room",
+  "version": "1.0.0",
+  "private": true,
+  "description": "静默陪做房间 - 点开始,进房间,不说话,但知道有人在",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
