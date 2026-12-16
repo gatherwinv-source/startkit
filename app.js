@@ -1,4 +1,4 @@
-/* StartKit static edition: presence + timer only. No chat, no input channel between people.
+/* Body Doubling static edition: presence + timer only. No chat, no input channel between people.
    Presence and notes are synced through a public MQTT broker over WebSocket (no server needed). */
 (function () {
   const AVATARS = [
