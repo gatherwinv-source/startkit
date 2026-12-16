@@ -1,4 +1,4 @@
-/* Body Doubling static edition: presence + timer only. No chat, no input channel between people.
+/* StartKit static edition: presence + timer only. No chat, no input channel between people.
    Presence and notes are synced through a public MQTT broker over WebSocket (no server needed). */
 (function () {
   const AVATARS = [
@@ -8,7 +8,7 @@
     { shape: 'triangle', color: '#CF949E' }, { shape: 'diamond', color: '#96AB78' },
     { shape: 'circle', color: '#A79AC2' }, { shape: 'square', color: '#C6A486' },
   ];
-  const ROOM_NAMES = { quiet: 'Quiet Corner', focus: 'Body Double Room', gentle: 'No Pressure' };
+  const ROOM_NAMES = { quiet: 'Quiet Corner', focus: 'Body Doubling', gentle: 'No Pressure' };
   const ROOM_DESCS = {
     quiet: 'No talking. Just sitting with other people.',
     focus: 'One thing, one task, one small step.',
